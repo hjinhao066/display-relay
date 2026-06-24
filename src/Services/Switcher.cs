@@ -46,6 +46,14 @@ public sealed class Switcher
     public void SwitchToWindows() => SwitchTo(Config.Windows);
     public void SwitchToMac() => SwitchTo(Config.Mac);
 
+    /// <summary>If the monitor is on Windows, switch to Mac; otherwise switch to Windows.</summary>
+    public void Toggle()
+    {
+        bool ok = Ddc.TryReadCurrent(out var cur);
+        var target = (ok && cur == Config.Windows) ? Config.Mac : Config.Windows;
+        SwitchTo(target);
+    }
+
     public void SwitchTo(InputSource target)
     {
         if (Interlocked.Exchange(ref _busy, 1) == 1)

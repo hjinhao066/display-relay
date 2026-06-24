@@ -49,9 +49,8 @@ public partial class App : System.Windows.Application
 
     private void WireUp()
     {
-        // Hotkeys -> immediate switch.
-        _hotkeys.SwitchToWindows += () => _switcher.SwitchToWindows();
-        _hotkeys.SwitchToMac += () => _switcher.SwitchToMac();
+        // Hotkey -> toggle between the two machines.
+        _hotkeys.Toggle += () => _switcher.Toggle();
 
         // Tray.
         _tray.PanelRequested += () => Dispatcher.Invoke(() => _window.TogglePanel());
@@ -74,7 +73,7 @@ public partial class App : System.Windows.Application
         _window.RedetectRequested += () => _switcher.Refresh();
         _window.AboutRequested += () => System.Windows.MessageBox.Show(
             "Display Relay 1.0\n\n一键切换外接显示器的输入信号（DDC/CI）。\n" +
-            "Ctrl+Alt+1 切到 Windows，Ctrl+Alt+2 切到 Mac。\n\n" +
+            "Ctrl+Alt+. 在 Windows 和 Mac 之间来回切。\n\n" +
             "提示：Mac 还在占用显示器时无法抢回，先拔掉 Mac 线或让它休眠，再切回。",
             "关于 Display Relay", MessageBoxButton.OK, MessageBoxImage.Information);
         _window.ExitRequested += Shutdown;

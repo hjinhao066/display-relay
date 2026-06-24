@@ -28,8 +28,9 @@ This was confirmed by direct testing on the target monitor (a QHX CR270E). Your 
 
 | Hotkey | Action |
 | --- | --- |
-| `Ctrl + Alt + 1` | Switch to Windows |
-| `Ctrl + Alt + 2` | Switch to Mac |
+| `Ctrl + Alt + .` | Toggle between Windows and Mac |
+
+(The Fn key is handled in keyboard firmware and never reaches the OS, so Fn-based combos cannot be registered as global hotkeys.)
 
 Left-click the tray icon to open the panel. Right-click for the menu (switch, run at startup, quit).
 

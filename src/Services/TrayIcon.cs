@@ -27,10 +27,10 @@ public sealed class TrayIcon : IDisposable
         var show = new ToolStripMenuItem("打开面板") { Font = new Font(menu.Font, System.Drawing.FontStyle.Bold) };
         show.Click += (_, _) => PanelRequested?.Invoke();
 
-        var toWin = new ToolStripMenuItem($"切到 {windowsLabel}  (Ctrl+Alt+1)");
+        var toWin = new ToolStripMenuItem($"切到 {windowsLabel}");
         toWin.Click += (_, _) => SwitchWindowsRequested?.Invoke();
 
-        var toMac = new ToolStripMenuItem($"切到 {macLabel}  (Ctrl+Alt+2)");
+        var toMac = new ToolStripMenuItem($"切到 {macLabel}");
         toMac.Click += (_, _) => SwitchMacRequested?.Invoke();
 
         _startupItem = new ToolStripMenuItem("开机自启") { Checked = startupEnabled, CheckOnClick = true };

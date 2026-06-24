@@ -4,8 +4,9 @@ using System.Windows.Interop;
 namespace DisplayRelay.Services;
 
 /// <summary>
-/// Registers two system-wide hotkeys (Ctrl+Alt+1 / Ctrl+Alt+2) on a hidden message window.
-/// Fires <see cref="SwitchToWindows"/> / <see cref="SwitchToMac"/> regardless of focus.
+/// Registers one system-wide toggle hotkey (Ctrl+Alt+.) on a hidden message window.
+/// Fires <see cref="Toggle"/> regardless of focus. Note: the Fn key is handled in keyboard
+/// firmware and never reaches RegisterHotKey, so Fn-based combos are not possible.
 /// </summary>
 public sealed class HotkeyService : IDisposable
 {
@@ -13,11 +14,9 @@ public sealed class HotkeyService : IDisposable
     private const uint MOD_ALT = 0x0001;
     private const uint MOD_CONTROL = 0x0002;
     private const uint MOD_NOREPEAT = 0x4000;
-    private const uint VK_1 = 0x31;
-    private const uint VK_2 = 0x32;
+    private const uint VK_OEM_PERIOD = 0xBE; // the '.' key
 
-    private const int IdWindows = 0xA101;
-    private const int IdMac = 0xA102;
+    private const int IdToggle = 0xA110;
 
     [DllImport("user32.dll")]
     private static extern bool RegisterHotKey(IntPtr hWnd, int id, uint fsModifiers, uint vk);
@@ -28,8 +27,8 @@ public sealed class HotkeyService : IDisposable
     private readonly HwndSource _source;
     private readonly IntPtr _hwnd;
 
-    public event Action? SwitchToWindows;
-    public event Action? SwitchToMac;
+    /// <summary>Toggle between the two machines (Windows &lt;-&gt; Mac).</summary>
+    public event Action? Toggle;
 
     public HotkeyService()
     {
@@ -44,25 +43,22 @@ public sealed class HotkeyService : IDisposable
         _source.AddHook(WndProc);
         _hwnd = _source.Handle;
 
-        RegisterHotKey(_hwnd, IdWindows, MOD_CONTROL | MOD_ALT | MOD_NOREPEAT, VK_1);
-        RegisterHotKey(_hwnd, IdMac, MOD_CONTROL | MOD_ALT | MOD_NOREPEAT, VK_2);
+        RegisterHotKey(_hwnd, IdToggle, MOD_CONTROL | MOD_ALT | MOD_NOREPEAT, VK_OEM_PERIOD);
     }
 
     private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
-        if (msg == WM_HOTKEY)
+        if (msg == WM_HOTKEY && wParam.ToInt32() == IdToggle)
         {
-            int id = wParam.ToInt32();
-            if (id == IdWindows) { SwitchToWindows?.Invoke(); handled = true; }
-            else if (id == IdMac) { SwitchToMac?.Invoke(); handled = true; }
+            Toggle?.Invoke();
+            handled = true;
         }
         return IntPtr.Zero;
     }
 
     public void Dispose()
     {
-        UnregisterHotKey(_hwnd, IdWindows);
-        UnregisterHotKey(_hwnd, IdMac);
+        UnregisterHotKey(_hwnd, IdToggle);
         _source.RemoveHook(WndProc);
         _source.Dispose();
     }

@@ -179,7 +179,7 @@
             <!-- Footer -->
             <Grid Grid.Row="3" Margin="2,14,0,0">
                 <TextBlock VerticalAlignment="Center" FontSize="11" Foreground="{StaticResource TextFaint}">
-                    <Run Text="⌨"/><Run Text="  Ctrl+Alt+1 / 2"/>
+                    <Run Text="⌨"/><Run Text="  Ctrl+Alt+.  来回切"/>
                 </TextBlock>
                 <Button x:Name="BtnGear" Style="{StaticResource IconButton}" HorizontalAlignment="Right" Click="BtnGear_Click">
                     <TextBlock Text="⚙" FontSize="14"/>
