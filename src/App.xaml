@@ -1,0 +1,20 @@
+<Application x:Class="DisplayRelay.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <!-- Palette -->
+        <Color x:Key="AccentWinColor">#FF4C8DFF</Color>
+        <Color x:Key="AccentMacColor">#FFD7DAE2</Color>
+
+        <SolidColorBrush x:Key="TextPrimary"   Color="#FFF2F3F7"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#FF9AA0B0"/>
+        <SolidColorBrush x:Key="TextFaint"     Color="#FF6B7080"/>
+        <SolidColorBrush x:Key="AccentWin"     Color="#FF4C8DFF"/>
+        <SolidColorBrush x:Key="AccentMac"     Color="#FFD7DAE2"/>
+        <SolidColorBrush x:Key="CardFill"      Color="#14FFFFFF"/>
+        <SolidColorBrush x:Key="CardStroke"    Color="#1AFFFFFF"/>
+
+        <FontFamily x:Key="UiFont">Segoe UI Variable Display, Segoe UI</FontFamily>
+    </Application.Resources>
+</Application>
